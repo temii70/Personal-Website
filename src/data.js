@@ -76,12 +76,21 @@ export const experience = [
   },
 ];
 
-// figure: knn | lottery | kernel | svm | arc (see src/art/Figure.jsx)
+// figure: knn | lottery | kernel | svm | arc | network (see src/art/Figure.jsx)
 export const projects = [
+  {
+    name: "Vitrine",
+    description:
+      "A site that trains 7 ML models live in your browser, written from scratch in TypeScript with no ML libraries. Click any neuron or training step to see its math on real data like MNIST, all the way up to an English-to-French Transformer with per-head attention maps.",
+    tags: ["typescript", "neural nets", "transformers"],
+    figure: "network",
+    featured: true,
+    link: "https://explorevitrine.com",
+  },
   {
     name: "Local LLM Agent System",
     description:
-      "A fully local RAG pipeline (Qwen, Ollama, Docling) with hybrid retrieval and BGE reranking that took top-5 recall from 64% to 86% over 100+ lecture docs. The same model runs an MCP Gmail agent that sent 200+ outreach emails for my student club.",
+      "A fully local RAG pipeline (Qwen, Ollama, Docling) with hybrid retrieval and BGE reranking that searches 100+ lecture docs with inline citations. I benchmarked four retrieval setups on 5,183 SciFact abstracts, reaching 81.9% top-5 recall. The same model runs an MCP Gmail agent that sent 200+ outreach emails for my student club.",
     tags: ["rag", "agents", "mcp", "ollama"],
     figure: "knn",
     featured: true,

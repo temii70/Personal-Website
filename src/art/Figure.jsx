@@ -85,7 +85,27 @@ function arc() {
   };
 }
 
-const KINDS = { knn, lottery, kernel, svm, arc };
+// Neural net: a small layered network with one neuron "clicked" open, its inputs lit up
+function network(rand) {
+  const layers = [3, 4, 4, 2].map((n, l) =>
+    Array.from({ length: n }, (_, i) => ({ x: 14 + l * 24, y: 50 + (i - (n - 1) / 2) * 20 }))
+  );
+  const pick = layers[2][1 + Math.floor(rand() * 2)];
+  const paths = [];
+  for (let l = 0; l < layers.length - 1; l++)
+    for (const a of layers[l])
+      for (const b of layers[l + 1]) {
+        const lit = b === pick;
+        paths.push({ d: `M${a.x},${f(a.y)} L${b.x},${f(b.y)}`, color: lit ? palette.signal : palette.pen, width: lit ? 0.9 : 0.35 });
+      }
+  paths.push({ d: ring(pick.x, pick.y, 7), color: palette.signal, width: 1.1 });
+  return {
+    paths,
+    dots: layers.flat().map((p) => ({ x: p.x, y: f(p.y), r: p === pick ? 3.2 : 2.6, color: p === pick ? palette.signal : palette.ink, hollow: p !== pick })),
+  };
+}
+
+const KINDS = { knn, lottery, kernel, svm, arc, network };
 
 const drawIn = {
   hidden: { pathLength: 0, opacity: 0 },
